@@ -1,0 +1,25 @@
+{
+  "name": "@ledgermem/piece-ledgermem",
+  "version": "0.1.0",
+  "description": "ActivePieces piece for LedgerMem — long-term memory for AI agents",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "MIT",
+  "author": "LedgerMem <founders@proofly.dev>",
+  "homepage": "https://proofly.dev",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "files": ["dist", "src"],
+  "keywords": ["activepieces", "piece", "ledgermem", "memory", "ai"],
+  "devDependencies": {
+    "@activepieces/pieces-framework": "0.7.46",
+    "@types/node": "20.11.0",
+    "typescript": "5.4.5",
+    "vitest": "1.6.0"
+  },
+  "peerDependencies": {
+    "@activepieces/pieces-framework": "*"
+  }
+}
