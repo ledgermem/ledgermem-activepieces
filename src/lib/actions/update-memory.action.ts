@@ -16,7 +16,7 @@ export const updateMemory = createAction({
     const body: Record<string, unknown> = {};
     if (propsValue.content) body.content = propsValue.content;
     if (propsValue.metadata) body.metadata = propsValue.metadata;
-    return callLedgerMem(auth as LedgerMemAuth, `/v1/memories/${propsValue.id}`, {
+    return callLedgerMem(auth as LedgerMemAuth, `/v1/memories/${encodeURIComponent(propsValue.id)}`, {
       method: 'PATCH',
       body,
     });

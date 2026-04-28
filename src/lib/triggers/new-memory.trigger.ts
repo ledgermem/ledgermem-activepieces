@@ -48,7 +48,13 @@ export const newMemory = createTrigger({
     const items = response.items ?? [];
     const fresh = items.filter((m) => !lastSeen || m.createdAt > lastSeen);
     if (fresh.length > 0) {
-      await store.put('lastSeen', fresh[0].createdAt);
+      // Track the maximum createdAt so we never re-emit older items, regardless
+      // of the order returned by the API.
+      const maxCreatedAt = fresh.reduce(
+        (acc, m) => (m.createdAt > acc ? m.createdAt : acc),
+        fresh[0].createdAt,
+      );
+      await store.put('lastSeen', maxCreatedAt);
     }
     return fresh;
   },

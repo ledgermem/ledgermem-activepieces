@@ -11,7 +11,7 @@ export const deleteMemory = createAction({
     id: Property.ShortText({ displayName: 'Memory ID', required: true }),
   },
   async run({ auth, propsValue }) {
-    await callLedgerMem(auth as LedgerMemAuth, `/v1/memories/${propsValue.id}`, {
+    await callLedgerMem(auth as LedgerMemAuth, `/v1/memories/${encodeURIComponent(propsValue.id)}`, {
       method: 'DELETE',
     });
     return { id: propsValue.id, deleted: true };
