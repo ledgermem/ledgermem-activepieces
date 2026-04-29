@@ -1,20 +1,20 @@
-export interface LedgerMemAuth {
+export interface MnemoAuth {
   apiKey: string;
   workspaceId: string;
   baseUrl?: string;
 }
 
-const defaultBase = 'https://api.proofly.dev';
+const defaultBase = 'https://api.getmnemo.xyz';
 
-const buildHeaders = (auth: LedgerMemAuth): Record<string, string> => ({
+const buildHeaders = (auth: MnemoAuth): Record<string, string> => ({
   Authorization: `Bearer ${auth.apiKey}`,
   'x-workspace-id': auth.workspaceId,
   'Content-Type': 'application/json',
-  'User-Agent': 'ledgermem-activepieces/0.1.0',
+  'User-Agent': 'getmnemo-activepieces/0.1.0',
 });
 
-export async function callLedgerMem<T>(
-  auth: LedgerMemAuth,
+export async function callMnemo<T>(
+  auth: MnemoAuth,
   path: string,
   init: { method: string; body?: unknown; query?: Record<string, string | number | undefined> } = {
     method: 'GET',
@@ -34,7 +34,7 @@ export async function callLedgerMem<T>(
   });
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(`LedgerMem ${init.method} ${path} failed: ${response.status} ${text}`);
+    throw new Error(`Mnemo ${init.method} ${path} failed: ${response.status} ${text}`);
   }
   if (response.status === 204) return undefined as T;
   return (await response.json()) as T;

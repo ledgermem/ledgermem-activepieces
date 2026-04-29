@@ -1,6 +1,6 @@
 import { createTrigger, TriggerStrategy, Property } from '@activepieces/pieces-framework';
 import { ledgerMemAuth } from '../auth';
-import { callLedgerMem, LedgerMemAuth } from '../common/client';
+import { callMnemo, MnemoAuth } from '../common/client';
 
 interface MemoryItem {
   id: string;
@@ -33,7 +33,7 @@ export const newMemory = createTrigger({
     await store.delete('lastSeen');
   },
   async test({ auth, propsValue }) {
-    const response = await callLedgerMem<ListResponse>(auth as LedgerMemAuth, '/v1/memories', {
+    const response = await callMnemo<ListResponse>(auth as MnemoAuth, '/v1/memories', {
       method: 'GET',
       query: { limit: propsValue.limit ?? 5 },
     });
@@ -41,7 +41,7 @@ export const newMemory = createTrigger({
   },
   async run({ auth, propsValue, store }) {
     const lastSeen = (await store.get<string>('lastSeen')) ?? '';
-    const response = await callLedgerMem<ListResponse>(auth as LedgerMemAuth, '/v1/memories', {
+    const response = await callMnemo<ListResponse>(auth as MnemoAuth, '/v1/memories', {
       method: 'GET',
       query: { limit: propsValue.limit ?? 25 },
     });

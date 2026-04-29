@@ -1,18 +1,18 @@
 {
-  "name": "@ledgermem/piece-ledgermem",
+  "name": "@getmnemo/piece-getmnemo",
   "version": "0.1.0",
-  "description": "ActivePieces piece for LedgerMem — long-term memory for AI agents",
+  "description": "ActivePieces piece for Mnemo — long-term memory for AI agents",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
   "license": "MIT",
-  "author": "LedgerMem <founders@proofly.dev>",
-  "homepage": "https://proofly.dev",
+  "author": "Mnemo <founders@getmnemo.xyz>",
+  "homepage": "https://getmnemo.xyz",
   "scripts": {
     "build": "tsc",
     "test": "vitest run"
   },
   "files": ["dist", "src"],
-  "keywords": ["activepieces", "piece", "ledgermem", "memory", "ai"],
+  "keywords": ["activepieces", "piece", "getmnemo", "memory", "ai"],
   "devDependencies": {
     "@activepieces/pieces-framework": "0.7.46",
     "@types/node": "20.11.0",

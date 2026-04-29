@@ -1,6 +1,6 @@
 import { createAction, Property } from '@activepieces/pieces-framework';
 import { ledgerMemAuth } from '../auth';
-import { callLedgerMem, LedgerMemAuth } from '../common/client';
+import { callMnemo, MnemoAuth } from '../common/client';
 
 export const addMemory = createAction({
   auth: ledgerMemAuth,
@@ -13,7 +13,7 @@ export const addMemory = createAction({
     actorId: Property.ShortText({ displayName: 'Actor ID', required: false }),
   },
   async run({ auth, propsValue }) {
-    return callLedgerMem(auth as LedgerMemAuth, '/v1/memories', {
+    return callMnemo(auth as MnemoAuth, '/v1/memories', {
       method: 'POST',
       body: {
         content: propsValue.content,
