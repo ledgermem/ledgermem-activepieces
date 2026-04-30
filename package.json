@@ -1,5 +1,5 @@
 {
-  "name": "@getmnemo/piece-getmnemo",
+  "name": "@mnemo/piece-getmnemo",
   "version": "0.1.0",
   "description": "ActivePieces piece for Mnemo — long-term memory for AI agents",
   "main": "dist/src/index.js",
